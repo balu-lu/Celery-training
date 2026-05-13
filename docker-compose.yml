@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    container_name: celery-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  redis_data:
+
+# Para usar:
+# 1. Instale Docker Desktop
+# 2. Execute: docker-compose up -d
+# 3. Redis estará disponível em localhost:6379
+# 4. Para parar: docker-compose down
